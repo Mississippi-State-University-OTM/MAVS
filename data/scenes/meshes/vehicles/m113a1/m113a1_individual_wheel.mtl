@@ -1,0 +1,24 @@
+# Blender 5.2.3 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl Material.002
+Ns 0.277777
+Ka 1.000000 1.000000 1.000000
+Ks 0.400000 0.400000 0.400000
+Ke 0.000000 0.000000 0.000000
+Ni 0.000000
+d 1.000000
+illum 2
+Ni -1.5
+map_Kd m113a1_wheels.bmp
+
+newmtl material_0.001
+Ns 0.277777
+Ka 1.000000 1.000000 1.000000
+Ks 0.400000 0.400000 0.400000
+Ke 0.000000 0.000000 0.000000
+Ni 0.000000
+d 1.000000
+illum 2
+Ni -1.5
+map_Kd m113a1_hull.bmp

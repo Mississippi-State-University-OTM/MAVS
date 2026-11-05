@@ -533,6 +533,7 @@ void Rp3dVehicle::Init(environment::Environment *env) {
 }
 
 void Rp3dVehicle::CalculateWheelTorques(float current_velocity, float throttle, float brake, float steering) {
+	bool any_torque = false;
 	for (int i = 0; i < running_gear_.size(); i++) {
 		float torque = 0.0f;
 		if (!skid_steered_) {
@@ -550,6 +551,10 @@ void Rp3dVehicle::CalculateWheelTorques(float current_velocity, float throttle, 
 			torque = powertrain_.CalculateWheelTorque(current_velocity, throt_steer, brake, running_gear_[i].GetTire()->GetRadius(), running_gear_[i].IsPowered());
 		}
 		running_gear_[i].SetCurrentAppliedTorque(torque);
+		if (torque != 0.0f) any_torque = true;
+	}
+	if (any_torque) {
+		for (int i = 0; i < running_gear_.size(); i++) running_gear_[i].GetTire()->EndStartup();
 	}
 }
 

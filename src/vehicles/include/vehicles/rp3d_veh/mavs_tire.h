@@ -220,6 +220,8 @@ public:
 	/// Set the angle separation  (degrees) between sample points on the radial spring tire, min is 0.1 degrees
 	void SetDthetaSlice(float dts) { dtheta_slice_ = std::max(dts, 0.1f); }
 
+	/// terminate the "spinning up" phase of the tire model
+	void EndStartup() { startup_ = false; }
 private:
 	// methods
 	void CalcDamping();

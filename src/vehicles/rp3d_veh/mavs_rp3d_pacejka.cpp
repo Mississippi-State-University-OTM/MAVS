@@ -471,7 +471,9 @@ rp3d::Vector2 MavsPacejka::ComputeTraction(float W, float delta, float slip, flo
 
 	// combined slip: soft reduction, then hard cap at the friction ellipse
 	bool soft_soil = (surface_type_ == "clay" || surface_type_ == "sand");
-	f = ApplyCombinedSlipWeighting(f, slip, alpha, soft_soil);
+	//f = ApplyCombinedSlipWeighting(f, slip, alpha, soft_soil);
+	bool ellipse_only = (surface_type_ == "snow" || surface_type_ == "ice");
+	if (!ellipse_only) f = ApplyCombinedSlipWeighting(f, slip, alpha, soft_soil);
 	if (soft_soil) {
 		f.x = std::min(W, std::max(-W, f.x + mr_force));
 		// A driven wheel must not resist motion more than the same wheel rolling freely.

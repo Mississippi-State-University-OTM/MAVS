@@ -156,8 +156,11 @@ rp3d::Vector3 MavsTire::Update(environment::Environment *env, float dt, rp3d::Tr
 		radial_spring_tire_.Initialize(width_, radius_, k_, dtheta_slice_, num_slices_);
 		//radial_spring_tire_.Initialize(width_, radius_, k_, 2.5f, 5);
 	}
-	if (torque != 0.0)startup_ = false;
 	
+	if (torque != 0.0)startup_ = false;
+	float v_horiz = sqrtf(tire_velocity.x * tire_velocity.x + tire_velocity.y * tire_velocity.y);
+	if (v_horiz > 0.25f) startup_ = false;  // vehicle is clearly moving; stop holding the tire static
+
 	rp3d::Vector3 force(0.0f, 0.0f, 0.0f);
 	pacejka_.SetTireParameters(width_, 2.0f*radius_, section_height_);
 	// Get the "look" vectors in the tire frame

@@ -241,7 +241,8 @@
     [ "vehicles/warthog_cpu/clearpath_warthog_no_wheel.obj", "vehicle" ],
     [ "vehicles/warthog_cpu/clearpath_warthog_single_wheel.obj", "vehicle" ],
     [ "vehicles/l200/L200-Obj_rot_scale_trans2.obj", "vehicle" ],
-
+    [ "vehicles/350z/350z_tire.obj", "vehicle" ],
+    [ "vehicles/350z/350z_chassis.obj", "vehicle" ],
     [ "vehicles/army_truck/front_tire.obj", "vehicle" ],
     [ "vehicles/army_truck/rear_tires.obj", "vehicle" ],
     [ "vehicles/army_truck/armytruck_notires.obj", "vehicle" ],
